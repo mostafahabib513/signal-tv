@@ -88,6 +88,14 @@ CREATE TABLE IF NOT EXISTS logs (
 );
 `);
 
+/* ---------- migrations ---------- */
+function ensureColumn(table, col, decl) {
+  try { db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${decl}`); } catch (e) { /* exists */ }
+}
+ensureColumn('channels', 'health', 'TEXT');
+ensureColumn('channels', 'health_note', 'TEXT');
+ensureColumn('channels', 'health_checked_at', 'TEXT');
+
 /* ---------- helpers ---------- */
 const nowISO = () => new Date().toISOString();
 

@@ -130,19 +130,34 @@ async function users() {
 
 async function channels() {
   const { channels } = await api('/api/admin/channels');
+  const badge = (c) => {
+    if (c.health === 'ok') return `<span class="badge ok">شغالة</span>`;
+    if (c.health === 'fail') return `<span class="badge bad" title="${esc(c.health_note || '')}">مش متاحة</span><div class="note" style="margin-top:3px">${esc(c.health_note || '')}</div>`;
+    return `<span class="badge">لم تُفحص</span>`;
+  };
+  const checked = channels.filter((c) => c.health_checked_at).length;
   return shell(`
     <div class="panel">
-      <div class="panel-head"><h3>القنوات (${channels.length})</h3><button class="btn sm gold" id="add-ch">+ قناة</button></div>
-      <table class="table"><thead><tr><th>#</th><th>الاسم</th><th>التصنيف</th><th>المصدر</th><th>الباقات</th><th>الحالة</th><th></th></tr></thead><tbody>
+      <div class="panel-head">
+        <h3>القنوات (${channels.length})</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn sm gold" id="add-ch">+ قناة</button>
+          <button class="btn sm" id="bulk-ch">إضافة عدة قنوات</button>
+          <button class="btn sm" id="check-ch">فحص الروابط</button>
+        </div>
+      </div>
+      <div class="note" style="margin-bottom:12px">رابط البث لكل قناة بيتحط في خانة «رابط البث (m3u8)» — من «+ قناة» وقت الإضافة، أو من «تعديل» على أي قناة موجودة. لو عندك ID من سيرفر المصدر، الرابط بيبقى بالشكل: <span class="mono" style="direction:ltr;display:inline-block">http://server:port/live/user/pass/ID.m3u8</span> — أو تدخل بيانات المصدر مرة واحدة في الإعدادات وتعمل مزامنة.</div>
+      <table class="table"><thead><tr><th>#</th><th>الاسم</th><th>التصنيف</th><th>رابط البث</th><th>الباقات</th><th>الحالة</th><th></th></tr></thead><tbody>
       ${channels.map((c) => `<tr>
         <td class="mono">${String(c.number || '').padStart(2, '0')}</td>
         <td>${esc(c.name)}</td><td>${esc(c.category || '')}</td>
-        <td class="mono" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr">${esc((c.stream_url || '').slice(0, 48))}</td>
+        <td class="mono" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr">${esc((c.stream_url || '').slice(0, 44))}</td>
         <td class="mono">${(c.package_ids || []).join(', ')}</td>
-        <td>${c.active ? '<span class="badge ok">شغالة</span>' : '<span class="badge">موقوفة</span>'}</td>
+        <td>${c.active ? badge(c) : '<span class="badge">موقوفة</span>'}</td>
         <td class="row-actions"><button class="btn sm ghost" data-edit-ch="${c.id}">تعديل</button><button class="btn sm danger" data-del-ch="${c.id}">حذف</button></td>
       </tr>`).join('')}
       </tbody></table>
+      <div class="note" style="margin-top:10px">اتفحص ${checked} من ${channels.length} قناة.</div>
     </div>`);
 }
 
@@ -295,6 +310,15 @@ function bindActions() {
     }
     if (t.id === 'add-user') openUserModal(null);
     if (t.id === 'add-ch') openChannelModal(null);
+    if (t.id === 'bulk-ch') openBulkChannels();
+    if (t.id === 'check-ch') {
+      t.disabled = true; t.textContent = 'جارٍ الفحص…';
+      try {
+        const r = await api('/api/admin/channels/check', { method: 'POST', body: '{}' });
+        toast(`اتفحص ${r.total} — شغالة ${r.ok} / مش متاحة ${r.fail}`, r.fail ? 'err' : '');
+      } catch (err) { toast(err.message, 'err'); }
+      render();
+    }
     if (t.dataset.editCh) {
       const { channels } = await api('/api/admin/channels');
       openChannelModal(channels.find((c) => c.id === Number(t.dataset.editCh)));
@@ -371,12 +395,47 @@ function bindActions() {
   });
 }
 
+function openBulkChannels() {
+  const root = $('#modal-root');
+  root.innerHTML = `<div class="modal-bg" id="bb"><div class="modal" style="max-width:640px">
+    <h3>إضافة عدة قنوات</h3>
+    <p>كل سطر: <span class="mono">اسم القناة | رابط البث | الباقات</span> — الباقات اختيارية (مثال: <span class="mono">1,2</span>). سطر واحد لكل قناة.</p>
+    <div class="field">
+      <textarea id="bulk-text" rows="12" dir="rtl" placeholder="قناة النيل | https://example.com/nile.m3u8 | 1,2&#10;قناة الصحراء | https://example.com/sahara.m3u8&#10;قناة سيناء | https://example.com/sinai.m3u8 | 2"></textarea>
+    </div>
+    <div id="bulk-out"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="bulk-cancel">إغلاق</button>
+      <button type="button" class="btn gold" id="bulk-go">إضافة القنوات</button>
+    </div>
+  </div></div>`;
+  const close = () => { root.innerHTML = ''; };
+  $('#bulk-cancel').onclick = close;
+  $('#bb').onclick = (e) => { if (e.target.id === 'bb') close(); };
+  $('#bulk-go').onclick = async () => {
+    const text = $('#bulk-text').value;
+    const out = $('#bulk-out');
+    if (!text.trim()) { out.innerHTML = '<div class="alert err">الصق سطور القنوات الأول.</div>'; return; }
+    const btn = $('#bulk-go'); btn.disabled = true; btn.textContent = 'جارٍ الإضافة…';
+    try {
+      const r = await api('/api/admin/channels/bulk', { method: 'POST', body: JSON.stringify({ text }) });
+      out.innerHTML = `<div class="alert ${r.failed.length ? 'warn' : 'ok'}">تمت إضافة ${r.added} قناة${r.failed.length ? ' — فشل ' + r.failed.length : ''}. الروابط الجديدة بتتفحص دلوقتي وهتظهر حالتها في الجدول.</div>`
+        + (r.failed.length ? `<div class="note" style="max-height:160px;overflow:auto">${r.failed.map((f) => `سطر ${f.line}: ${esc(f.reason)} — <span class="mono">${esc((f.text || '').slice(0, 60))}</span>`).join('<br>')}</div>` : '');
+      $('#bulk-text').value = '';
+      render();
+    } catch (err) {
+      out.innerHTML = `<div class="alert err">${esc(err.message)}</div>`;
+    } finally { btn.disabled = false; btn.textContent = 'إضافة القنوات'; }
+  };
+}
+
 function openChannelModal(ch) {
   const body = `
     ${field('اسم القناة', 'name', ch ? ch.name : '')}
     ${field('رقم القناة', 'number', ch ? ch.number : '', 'number')}
     ${field('التصنيف', 'category', ch ? ch.category : 'منوعات')}
-    ${field('رابط البث (m3u8)', 'stream_url', ch ? ch.stream_url : '', 'text', 'dir="ltr"')}
+    ${field('رابط البث (m3u8)', 'stream_url', ch ? ch.stream_url : '', 'text', 'dir="ltr" placeholder="https://server:8080/live/user/pass/123.m3u8"')}
+    <div class="note" style="margin:-6px 0 10px">لو عندك ID بس من سيرفر المصدر، ضيفه في آخر الرابط مكان 123، أو استخدم «بيانات المصدر + مزامنة» في الإعدادات.</div>
     <div class="field"><label>الباقات (أرقام مفصولة بفاصلة)</label><input name="package_ids" value="${ch ? (ch.package_ids || []).join(',') : '1,2'}"></div>
     <div class="field"><label>الحالة</label><select name="active"><option value="1" ${!ch || ch.active ? 'selected' : ''}>شغالة</option><option value="0" ${ch && !ch.active ? 'selected' : ''}>موقوفة</option></select></div>`;
   modal(ch ? 'تعديل قناة' : 'قناة جديدة', body, async (o) => {

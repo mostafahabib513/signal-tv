@@ -434,6 +434,37 @@ app.delete('/api/admin/packages/:id', auth, adminOnly, (req, res) => {
   res.json({ ok: true });
 });
 
+/* channel health */
+async function checkStream(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return { ok: false, note: 'رابط غير صالح' };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    const r = await fetch(url, {
+      headers: { Range: 'bytes=0-4096', 'User-Agent': 'SignalApp/1.0' },
+      signal: ctrl.signal, redirect: 'follow',
+    });
+    if (!r.ok && r.status !== 206) return { ok: false, note: 'HTTP ' + r.status };
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    const buf = await r.arrayBuffer();
+    const head = Buffer.from(buf).toString('utf8').slice(0, 400);
+    if (/mpegurl|m3u/i.test(ct) || /\.m3u8($|\?)/i.test(url)) {
+      if (!head.includes('#EXTM3U')) return { ok: false, note: 'الملف مش قائمة تشغيل صحيحة' };
+      return { ok: true, note: 'm3u8' };
+    }
+    if (!buf.byteLength) return { ok: false, note: 'مفيش بيانات من السيرفر' };
+    return { ok: true, note: ct.split(';')[0] || 'stream' };
+  } catch (e) {
+    return { ok: false, note: e.name === 'AbortError' ? 'مفيش رد من السيرفر (timeout)' : 'تعذّر الاتصال بالرابط' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function saveHealth(id, res) {
+  D.db.prepare('UPDATE channels SET health = ?, health_note = ?, health_checked_at = ? WHERE id = ?')
+    .run(res.ok ? 'ok' : 'fail', res.note || '', nowISO(), id);
+}
+
 /* channels */
 app.get('/api/admin/channels', auth, adminOnly, (req, res) => {
   const rows = D.db.prepare('SELECT * FROM channels ORDER BY sort, number').all();
@@ -459,6 +490,63 @@ app.patch('/api/admin/channels/:id', auth, adminOnly, (req, res) => {
   save();
   res.json({ ok: true });
 });
+app.post('/api/admin/channels/bulk', auth, adminOnly, async (req, res) => {
+  const raw = String((req.body || {}).text || '');
+  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return res.status(400).json({ error: 'empty', message: 'الصق سطور القنوات الأول.' });
+  if (lines.length > 300) return res.status(400).json({ error: 'too_many', message: 'الحد الأقصى ٣٠٠ سطر في المرة.' });
+  const nextNum = Number(D.db.prepare('SELECT COALESCE(MAX(number),0) n FROM channels').get().n) + 1;
+  const ins = D.db.prepare('INSERT INTO channels(name,number,category,stream_url,package_ids,active,sort,created_at,health) VALUES(?,?,?,?,?,1,?,?,?)');
+  let added = 0;
+  const failed = [];
+  const created = [];
+  lines.forEach((line, i) => {
+    const parts = line.split('|').map((x) => x.trim());
+    const name = parts[0] || '';
+    const url = parts[1] || '';
+    const pkgs = parts[2] ? parts[2].split(/[,\s]+/).map(Number).filter(Boolean) : [1, 2];
+    if (!name) return failed.push({ line: i + 1, text: line, reason: 'اسم القناة فاضي' });
+    if (!url) return failed.push({ line: i + 1, text: line, reason: 'مفيش رابط بث' });
+    if (!/^https?:\/\//i.test(url)) return failed.push({ line: i + 1, text: line, reason: 'الرابط لازم يبدأ بـ http أو https' });
+    if (D.db.prepare('SELECT 1 FROM channels WHERE lower(name) = lower(?)').get(name)) {
+      return failed.push({ line: i + 1, text: line, reason: 'الاسم موجود بالفعل' });
+    }
+    const r = ins.run(name, nextNum + added, 'منوعات', url, JSON.stringify(pkgs.length ? pkgs : [1, 2]), nextNum + added, nowISO(), 'unknown');
+    added++;
+    created.push({ id: Number(r.lastInsertRowid), url });
+  });
+  D.log(req.user.username, 'channels_bulk', added + ' added / ' + failed.length + ' failed');
+  save();
+  // check the new links in the background so the admin sees real status
+  (async () => {
+    for (const c of created) {
+      const out = await checkStream(c.url);
+      saveHealth(c.id, out);
+    }
+    D.bumpRev(); save();
+  })().catch(() => {});
+  res.json({ added, failed });
+});
+
+app.post('/api/admin/channels/check', auth, adminOnly, async (req, res) => {
+  const rows = D.db.prepare('SELECT id, stream_url FROM channels ORDER BY sort, number').all();
+  const ids = (req.body || {}).id ? rows.filter((r) => r.id === Number(req.body.id)) : rows.slice(0, 80);
+  const results = { ok: 0, fail: 0, total: ids.length };
+  const queue = ids.slice();
+  const workers = Array.from({ length: 8 }, async () => {
+    while (queue.length) {
+      const c = queue.shift();
+      const out = await checkStream(c.stream_url);
+      saveHealth(c.id, out);
+      if (out.ok) results.ok++; else results.fail++;
+    }
+  });
+  await Promise.all(workers);
+  D.bumpRev(); save();
+  D.log(req.user.username, 'channels_check', results.ok + '/' + results.total);
+  res.json(results);
+});
+
 app.delete('/api/admin/channels/:id', auth, adminOnly, (req, res) => {
   D.db.prepare('DELETE FROM channels WHERE id = ?').run(Number(req.params.id));
   D.log(req.user.username, 'channel_delete', req.params.id);
