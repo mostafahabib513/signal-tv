@@ -1,6 +1,6 @@
 {
- "rev": 1,
- "dumped_at": "2026-12-27T19:08:54.183Z",
+ "rev": 2,
+ "dumped_at": "2026-12-27T19:08:57.369Z",
  "tables": {
   "users": [
    {
@@ -573,7 +573,7 @@
    },
    {
     "key": "operator_tagline",
-    "value": "شبكة البث"
+    "value": "شبكة البث — تجربة"
    },
    {
     "key": "support_phone",
@@ -605,7 +605,7 @@
    },
    {
     "key": "rev",
-    "value": "1"
+    "value": "2"
    }
   ],
   "logs": [
