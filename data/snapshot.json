@@ -1,6 +1,6 @@
 {
  "rev": 6,
- "dumped_at": "2026-12-27T21:02:34.563Z",
+ "dumped_at": "2026-12-27T21:02:37.247Z",
  "tables": {
   "users": [
    {
@@ -829,7 +829,7 @@
     "id": 48,
     "name": "صحة",
     "number": 48,
-    "category": "منوعات",
+    "category": "لايف ستايل",
     "logo": null,
     "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
     "package_ids": "[1,2]",
@@ -845,7 +845,7 @@
     "id": 49,
     "name": "ديكور",
     "number": 49,
-    "category": "منوعات",
+    "category": "لايف ستايل",
     "logo": null,
     "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
     "package_ids": "[1,2]",
@@ -861,7 +861,7 @@
     "id": 50,
     "name": "سيارات",
     "number": 50,
-    "category": "منوعات",
+    "category": "لايف ستايل",
     "logo": null,
     "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
     "package_ids": "[1,2]",
