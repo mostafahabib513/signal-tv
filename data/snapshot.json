@@ -1,6 +1,6 @@
 {
  "rev": 8,
- "dumped_at": "2026-12-27T21:04:42.358Z",
+ "dumped_at": "2026-12-27T21:04:45.185Z",
  "tables": {
   "users": [
    {
@@ -53,7 +53,7 @@
     "status": "active",
     "note": "حساب مصطفى",
     "created_at": "2026-12-27T20:46:14.017Z",
-    "last_login": "2026-12-27T21:04:34.590Z"
+    "last_login": "2026-12-27T21:04:42.684Z"
    }
   ],
   "packages": [
@@ -1407,6 +1407,13 @@
     "created_at": "2026-12-27T21:04:34.589Z",
     "expires_at": "2027-01-26T21:04:34.589Z",
     "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+   },
+   {
+    "token": "7a4f0950e707a39f424f6c57f3424803ec73bbb2797e4538fac88a310d3034a8",
+    "user_id": 4,
+    "created_at": "2026-12-27T21:04:42.684Z",
+    "expires_at": "2027-01-26T21:04:42.684Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
    }
   ],
   "settings": [
@@ -1773,6 +1780,13 @@
     "actor": "admin",
     "action": "channel_delete",
     "detail": "51"
+   },
+   {
+    "id": 47,
+    "ts": "2026-12-27T21:04:42.684Z",
+    "actor": "mostafa",
+    "action": "login",
+    "detail": ""
    }
   ]
  }
