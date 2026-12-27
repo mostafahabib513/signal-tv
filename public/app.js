@@ -218,7 +218,7 @@ function expiredScreen() {
     ${topbar('')}
     <div class="content">
       <div class="acct-card" style="margin-top:10px;text-align:center;padding:28px 18px">
-        <div style="display:grid;place-items:center;margin-bottom:14px;color:#FF8A8A">${I.shield}</div>
+        <div style="display:grid;place-items:center;margin-bottom:14px;color:#FF8A8A"><span style="display:block;width:44px;height:44px">${I.shield.replace('class="i"', 'style="width:44px;height:44px"')}</span></div>
         <div style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim2)">SUBSCRIPTION</div>
         <h1 style="font-size:22px;margin:8px 0 6px">اشتراكك انتهى</h1>
         <p style="color:var(--dim);font-size:13px;line-height:1.8;margin:0 0 6px">القنوات والمكتبة مقفولة لحد التجديد. جدد من الشبكة وبعدها افتح التطبيق وهتلاقي كل حاجة اشتغلت لوحدها.</p>
@@ -227,6 +227,7 @@ function expiredScreen() {
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
         ${wa ? `<a class="btn gold block" href="https://wa.me/${wa}" target="_blank" rel="noopener">تجديد عبر واتساب</a>` : ''}
         ${phone ? `<a class="btn block" href="tel:${phone}">اتصل بالشبكة</a>` : ''}
+        ${!wa && !phone ? `<div class="alert warn" style="margin:0">التجديد من الشبكة — تواصل مع الدعم واطلب تجديد اشتراكك.</div>` : ''}
         <a class="btn ghost block" href="#/account">بيانات حسابي</a>
       </div>
       <div class="note" style="text-align:center;margin-top:18px">${esc(op.name || 'SIGNAL')} · ${esc(op.tagline || '')}</div>
