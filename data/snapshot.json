@@ -1,6 +1,6 @@
 {
  "rev": 6,
- "dumped_at": "2026-12-27T21:02:37.247Z",
+ "dumped_at": "2026-12-27T21:02:51.194Z",
  "tables": {
   "users": [
    {
@@ -14,7 +14,7 @@
     "status": "active",
     "note": "حساب الإدارة",
     "created_at": "2026-12-27T19:08:36.967Z",
-    "last_login": "2026-12-27T21:02:26.989Z"
+    "last_login": "2026-12-27T21:02:48.693Z"
    },
    {
     "id": 2,
@@ -1379,6 +1379,13 @@
     "created_at": "2026-12-27T21:02:26.989Z",
     "expires_at": "2027-01-26T21:02:26.989Z",
     "ua": "curl/7.81.0"
+   },
+   {
+    "token": "5342859a6b72e292242f23cdd61a60442dde67e5b87a970b55eb27a93d0c857f",
+    "user_id": 1,
+    "created_at": "2026-12-27T21:02:48.693Z",
+    "expires_at": "2027-01-26T21:02:48.693Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
    }
   ],
   "settings": [
@@ -1693,6 +1700,13 @@
    {
     "id": 39,
     "ts": "2026-12-27T21:02:26.989Z",
+    "actor": "admin",
+    "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 40,
+    "ts": "2026-12-27T21:02:48.693Z",
     "actor": "admin",
     "action": "login",
     "detail": ""
