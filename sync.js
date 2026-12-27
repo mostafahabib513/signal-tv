@@ -12,7 +12,7 @@ const { dumpAll, restoreAll, getRev } = require('./db');
 
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const REPO = process.env.GITHUB_REPO || '';
-const BRANCH = process.env.GITHUB_BRANCH || 'main';
+const BRANCH = process.env.GITHUB_BRANCH || 'data';
 const FILE = process.env.SNAPSHOT_PATH || 'data/snapshot.json';
 
 const enabled = Boolean(TOKEN && REPO);
