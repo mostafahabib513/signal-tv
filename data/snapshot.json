@@ -1,6 +1,6 @@
 {
- "rev": 5,
- "dumped_at": "2026-12-27T20:55:18.142Z",
+ "rev": 6,
+ "dumped_at": "2026-12-27T20:55:22.703Z",
  "tables": {
   "users": [
    {
@@ -872,6 +872,22 @@
     "health": "ok",
     "health_note": "m3u8",
     "health_checked_at": "2026-12-27T20:55:15.410Z"
+   },
+   {
+    "id": 51,
+    "name": "قناة تجريبية — رابط غلط",
+    "number": 51,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://example.com/missing.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 51,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:20.202Z",
+    "health": "fail",
+    "health_note": "HTTP 404",
+    "health_checked_at": "2026-12-27T20:55:20.228Z"
    }
   ],
   "library": [
@@ -1371,7 +1387,7 @@
    },
    {
     "key": "rev",
-    "value": "5"
+    "value": "6"
    }
   ],
   "logs": [
@@ -1584,6 +1600,13 @@
     "actor": "admin",
     "action": "channels_check",
     "detail": "50/50"
+   },
+   {
+    "id": 31,
+    "ts": "2026-12-27T20:55:20.203Z",
+    "actor": "admin",
+    "action": "channels_bulk",
+    "detail": "1 added / 0 failed"
    }
   ]
  }
