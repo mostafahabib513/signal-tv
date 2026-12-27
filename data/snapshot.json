@@ -1,6 +1,6 @@
 {
- "rev": 3,
- "dumped_at": "2026-12-27T20:51:01.157Z",
+ "rev": 4,
+ "dumped_at": "2026-12-27T20:55:13.387Z",
  "tables": {
   "users": [
    {
@@ -14,7 +14,7 @@
     "status": "active",
     "note": "حساب الإدارة",
     "created_at": "2026-12-27T19:08:36.967Z",
-    "last_login": "2026-12-27T20:46:13.515Z"
+    "last_login": "2026-12-27T20:55:10.886Z"
    },
    {
     "id": 2,
@@ -84,7 +84,10 @@
     "active": 1,
     "sort": 1,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 2,
@@ -97,7 +100,10 @@
     "active": 1,
     "sort": 2,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 3,
@@ -110,7 +116,10 @@
     "active": 1,
     "sort": 3,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 4,
@@ -123,7 +132,10 @@
     "active": 1,
     "sort": 4,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 5,
@@ -136,7 +148,10 @@
     "active": 1,
     "sort": 5,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 6,
@@ -149,7 +164,10 @@
     "active": 1,
     "sort": 6,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 7,
@@ -162,7 +180,10 @@
     "active": 1,
     "sort": 7,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 8,
@@ -175,7 +196,10 @@
     "active": 1,
     "sort": 8,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 9,
@@ -188,7 +212,10 @@
     "active": 1,
     "sort": 9,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 10,
@@ -201,7 +228,10 @@
     "active": 1,
     "sort": 10,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 11,
@@ -214,7 +244,10 @@
     "active": 1,
     "sort": 11,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 12,
@@ -227,7 +260,10 @@
     "active": 1,
     "sort": 12,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 13,
@@ -240,7 +276,10 @@
     "active": 1,
     "sort": 13,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 14,
@@ -253,7 +292,10 @@
     "active": 1,
     "sort": 14,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 15,
@@ -266,7 +308,10 @@
     "active": 1,
     "sort": 15,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
    },
    {
     "id": 16,
@@ -279,7 +324,554 @@
     "active": 1,
     "sort": 16,
     "ext_id": null,
-    "created_at": "2026-12-27T19:08:36.312Z"
+    "created_at": "2026-12-27T19:08:36.312Z",
+    "health": null,
+    "health_note": null,
+    "health_checked_at": null
+   },
+   {
+    "id": 17,
+    "name": "أخبار العالم",
+    "number": 17,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 17,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.316Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.347Z"
+   },
+   {
+    "id": 18,
+    "name": "أخبار المحافظات",
+    "number": 18,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 18,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.316Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.394Z"
+   },
+   {
+    "id": 19,
+    "name": "البرلمان",
+    "number": 19,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 19,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.316Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.397Z"
+   },
+   {
+    "id": 20,
+    "name": "الطقس",
+    "number": 20,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 20,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.409Z"
+   },
+   {
+    "id": 21,
+    "name": "الرياضة 3",
+    "number": 21,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 21,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.762Z"
+   },
+   {
+    "id": 22,
+    "name": "ملاعب",
+    "number": 22,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 22,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.788Z"
+   },
+   {
+    "id": 23,
+    "name": "سباقات",
+    "number": 23,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 23,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.792Z"
+   },
+   {
+    "id": 24,
+    "name": "كرة السلة",
+    "number": 24,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 24,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.798Z"
+   },
+   {
+    "id": 25,
+    "name": "أفلام أكشن",
+    "number": 25,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 25,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.801Z"
+   },
+   {
+    "id": 26,
+    "name": "أفلام عالمية",
+    "number": 26,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 26,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:11.807Z"
+   },
+   {
+    "id": 27,
+    "name": "سهرة سينما",
+    "number": 27,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 27,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.040Z"
+   },
+   {
+    "id": 28,
+    "name": "سينما مصرية",
+    "number": 28,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 28,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.048Z"
+   },
+   {
+    "id": 29,
+    "name": "دراما تركية",
+    "number": 29,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 29,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.052Z"
+   },
+   {
+    "id": 30,
+    "name": "دراما مصرية",
+    "number": 30,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 30,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.060Z"
+   },
+   {
+    "id": 31,
+    "name": "مسرح",
+    "number": 31,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 31,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.063Z"
+   },
+   {
+    "id": 32,
+    "name": "حلقات قديمة",
+    "number": 32,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 32,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.070Z"
+   },
+   {
+    "id": 33,
+    "name": "أطفال تعلّم",
+    "number": 33,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 33,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.317Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.257Z"
+   },
+   {
+    "id": 34,
+    "name": "حكايات",
+    "number": 34,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 34,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.270Z"
+   },
+   {
+    "id": 35,
+    "name": "أغاني أطفال",
+    "number": 35,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 35,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.275Z"
+   },
+   {
+    "id": 36,
+    "name": "عالم الحيوان",
+    "number": 36,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 36,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.279Z"
+   },
+   {
+    "id": 37,
+    "name": "التاريخ",
+    "number": 37,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 37,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.283Z"
+   },
+   {
+    "id": 38,
+    "name": "علوم",
+    "number": 38,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 38,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.291Z"
+   },
+   {
+    "id": 39,
+    "name": "فضاء",
+    "number": 39,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 39,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.559Z"
+   },
+   {
+    "id": 40,
+    "name": "أعماق البحار",
+    "number": 40,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 40,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.571Z"
+   },
+   {
+    "id": 41,
+    "name": "طرب",
+    "number": 41,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 41,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.576Z"
+   },
+   {
+    "id": 42,
+    "name": "كلاسيك",
+    "number": 42,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 42,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.581Z"
+   },
+   {
+    "id": 43,
+    "name": "راديو FM",
+    "number": 43,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 43,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.586Z"
+   },
+   {
+    "id": 44,
+    "name": "موسيقى عالمية",
+    "number": 44,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 44,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.617Z"
+   },
+   {
+    "id": 45,
+    "name": "برامج",
+    "number": 45,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 45,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.867Z"
+   },
+   {
+    "id": 46,
+    "name": "ترفيه",
+    "number": 46,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 46,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.874Z"
+   },
+   {
+    "id": 47,
+    "name": "ستاند أب",
+    "number": 47,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 47,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.881Z"
+   },
+   {
+    "id": 48,
+    "name": "صحة",
+    "number": 48,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 48,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.887Z"
+   },
+   {
+    "id": 49,
+    "name": "ديكور",
+    "number": 49,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 49,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.893Z"
+   },
+   {
+    "id": 50,
+    "name": "سيارات",
+    "number": 50,
+    "category": "منوعات",
+    "logo": null,
+    "stream_url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+    "package_ids": "[1,2]",
+    "active": 1,
+    "sort": 50,
+    "ext_id": null,
+    "created_at": "2026-12-27T20:55:11.318Z",
+    "health": "ok",
+    "health_note": "m3u8",
+    "health_checked_at": "2026-12-27T20:55:12.897Z"
    }
   ],
   "library": [
@@ -731,6 +1323,13 @@
     "created_at": "2026-12-27T20:50:58.657Z",
     "expires_at": "2027-01-26T20:50:58.657Z",
     "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1"
+   },
+   {
+    "token": "ac6e1602f0693bdb544af33d69bd421674128269760bf3cdb2f8dcd6caf4a56b",
+    "user_id": 1,
+    "created_at": "2026-12-27T20:55:10.885Z",
+    "expires_at": "2027-01-26T20:55:10.885Z",
+    "ua": "curl/7.81.0"
    }
   ],
   "settings": [
@@ -772,7 +1371,7 @@
    },
    {
     "key": "rev",
-    "value": "3"
+    "value": "4"
    }
   ],
   "logs": [
@@ -964,6 +1563,20 @@
     "actor": "mostafa",
     "action": "login",
     "detail": ""
+   },
+   {
+    "id": 28,
+    "ts": "2026-12-27T20:55:10.886Z",
+    "actor": "admin",
+    "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 29,
+    "ts": "2026-12-27T20:55:11.318Z",
+    "actor": "admin",
+    "action": "channels_bulk",
+    "detail": "34 added / 0 failed"
    }
   ]
  }
