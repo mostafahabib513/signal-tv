@@ -209,6 +209,32 @@ async function liveScreen() {
   $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); apply(); });
 }
 
+function expiredScreen() {
+  const me = state.me || {};
+  const op = state.operator || {};
+  const wa = (op.support_whatsapp || '').replace(/[^\d]/g, '');
+  const phone = (op.support_phone || '').replace(/[^\d+]/g, '');
+  $('#app').innerHTML = `<div class="shell">
+    ${topbar('')}
+    <div class="content">
+      <div class="acct-card" style="margin-top:10px;text-align:center;padding:28px 18px">
+        <div style="display:grid;place-items:center;margin-bottom:14px;color:#FF8A8A">${I.shield}</div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim2)">SUBSCRIPTION</div>
+        <h1 style="font-size:22px;margin:8px 0 6px">اشتراكك انتهى</h1>
+        <p style="color:var(--dim);font-size:13px;line-height:1.8;margin:0 0 6px">القنوات والمكتبة مقفولة لحد التجديد. جدد من الشبكة وبعدها افتح التطبيق وهتلاقي كل حاجة اشتغلت لوحدها.</p>
+        <div style="font-size:11.5px;color:var(--dim2);margin-top:10px">انتهى في ${esc(formatDate(me.expires_at))}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        ${wa ? `<a class="btn gold block" href="https://wa.me/${wa}" target="_blank" rel="noopener">تجديد عبر واتساب</a>` : ''}
+        ${phone ? `<a class="btn block" href="tel:${phone}">اتصل بالشبكة</a>` : ''}
+        <a class="btn ghost block" href="#/account">بيانات حسابي</a>
+      </div>
+      <div class="note" style="text-align:center;margin-top:18px">${esc(op.name || 'SIGNAL')} · ${esc(op.tagline || '')}</div>
+    </div>
+    ${tabbar('')}
+  </div>`;
+}
+
 function recCountdown(iso) {
   if (!iso) return '';
   const ms = new Date(iso).getTime() - Date.now();
@@ -401,7 +427,7 @@ async function watchScreen(kind, id, ep) {
   try {
     info = await api(`/api/stream/${kind}/${id}${ep !== undefined && ep !== null ? '?ep=' + ep : ''}`);
   } catch (e) {
-    if (e.status === 402) { renewModal(); history.back(); return; }
+    if (e.status === 402) { expiredScreen(); return; }
     toast(e.message || 'تعذّر تشغيل المحتوى');
     return;
   }
@@ -578,7 +604,7 @@ async function route() {
     else if (parts[0] === 'account') await accountScreen();
     else { location.hash = '#/live'; }
   } catch (e) {
-    if (e.status === 402) { renewModal(); return; }
+    if (e.status === 402) { expiredScreen(); return; }
     if (e.status === 401) return;
     $('#app').innerHTML = `<div class="shell">${topbar('')}<div class="content">${emptyState(I.wifi, 'حصلت مشكلة', e.message || 'جرّب تاني بعد شوية.')}</div></div>`;
   }

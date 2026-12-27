@@ -77,6 +77,8 @@ function shell(content) {
 /* ------------------------------ sections ------------------------------ */
 async function dash() {
   const d = await api('/api/admin/stats');
+  const lg = await api('/api/admin/logs').catch(() => ({ logs: [] }));
+  const act = (lg.logs || []).slice(0, 8);
   return shell(`
     <div class="stats">
       <div class="stat"><div class="n">${d.counts.active}</div><div class="l">اشتراك ساري</div></div>
@@ -93,6 +95,10 @@ async function dash() {
           <td><span class="badge warn">${u.days_left} يوم</span></td>
           <td class="row-actions"><button class="btn sm" data-renew="${u.id}">تجديد</button></td></tr>`).join('')}
       </tbody></table>` : `<div class="note">مفيش اشتراكات هتنتهي خلال ٧ أيام.</div>`}
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>آخر نشاط</h3></div>
+      ${act.length ? `<table class="table"><tbody>${act.map((l) => `<tr><td class="mono" style="color:var(--dim2);white-space:nowrap">${esc((l.ts || '').slice(11, 16))}</td><td>${esc(l.action || '')}</td><td class="note">${esc(l.detail || '')}</td><td class="mono" style="color:var(--dim2)">${esc(l.actor || '')}</td></tr>`).join('')}</tbody></table>` : `<div class="note">مفيش نشاط مسجّل بعد.</div>`}
     </div>
     <div class="panel">
       <div class="panel-head"><h3>المصدر</h3><a class="btn sm" href="#settings">ضبط المصدر</a></div>
