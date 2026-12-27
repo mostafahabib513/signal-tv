@@ -399,9 +399,9 @@ function openBulkChannels() {
   const root = $('#modal-root');
   root.innerHTML = `<div class="modal-bg" id="bb"><div class="modal" style="max-width:640px">
     <h3>إضافة عدة قنوات</h3>
-    <p>كل سطر: <span class="mono">اسم القناة | رابط البث | الباقات</span> — الباقات اختيارية (مثال: <span class="mono">1,2</span>). سطر واحد لكل قناة.</p>
+    <p>كل سطر: <span class="mono">اسم القناة | رابط البث | الباقات | التصنيف</span> — الباقات والتصنيف اختياريين (الباقات مثال: <span class="mono">1,2</span> — التصنيف واحد من: أخبار، رياضة، أفلام، دراما، أطفال، وثائقي، موسيقى، لايف ستايل، منوعات). سطر واحد لكل قناة.</p>
     <div class="field">
-      <textarea id="bulk-text" rows="12" dir="rtl" placeholder="قناة النيل | https://example.com/nile.m3u8 | 1,2&#10;قناة الصحراء | https://example.com/sahara.m3u8&#10;قناة سيناء | https://example.com/sinai.m3u8 | 2"></textarea>
+      <textarea id="bulk-text" rows="12" dir="rtl" placeholder="قناة النيل | https://example.com/nile.m3u8 | 1,2 | أخبار&#10;قناة الصحراء | https://example.com/sahara.m3u8 | 1 | وثائقي&#10;قناة سيناء | https://example.com/sinai.m3u8 | 2"></textarea>
     </div>
     <div id="bulk-out"></div>
     <div class="modal-actions">

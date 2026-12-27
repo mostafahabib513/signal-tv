@@ -435,6 +435,8 @@ app.delete('/api/admin/packages/:id', auth, adminOnly, (req, res) => {
 });
 
 /* channel health */
+const CATEGORIES = ['أخبار','رياضة','أفلام','دراما','أطفال','وثائقي','موسيقى','لايف ستايل','منوعات'];
+
 async function checkStream(url) {
   if (!url || !/^https?:\/\//i.test(url)) return { ok: false, note: 'رابط غير صالح' };
   const ctrl = new AbortController();
@@ -500,18 +502,30 @@ app.post('/api/admin/channels/bulk', auth, adminOnly, async (req, res) => {
   let added = 0;
   const failed = [];
   const created = [];
+  const parsePkgs = (v) => (v ? v.split(/[,\s]+/).map(Number).filter(Boolean) : [1, 2]);
   lines.forEach((line, i) => {
     const parts = line.split('|').map((x) => x.trim());
     const name = parts[0] || '';
     const url = parts[1] || '';
-    const pkgs = parts[2] ? parts[2].split(/[,\s]+/).map(Number).filter(Boolean) : [1, 2];
+    const p2 = parts[2] || '';
+    const p3 = parts[3] || '';
+    let pkgs = [1, 2];
+    let category = 'منوعات';
+    if (p3) {
+      pkgs = parsePkgs(p2);
+      category = CATEGORIES.includes(p3) ? p3 : 'منوعات';
+    } else if (p2 && CATEGORIES.includes(p2)) {
+      category = p2;
+    } else {
+      pkgs = parsePkgs(p2);
+    }
     if (!name) return failed.push({ line: i + 1, text: line, reason: 'اسم القناة فاضي' });
     if (!url) return failed.push({ line: i + 1, text: line, reason: 'مفيش رابط بث' });
     if (!/^https?:\/\//i.test(url)) return failed.push({ line: i + 1, text: line, reason: 'الرابط لازم يبدأ بـ http أو https' });
     if (D.db.prepare('SELECT 1 FROM channels WHERE lower(name) = lower(?)').get(name)) {
       return failed.push({ line: i + 1, text: line, reason: 'الاسم موجود بالفعل' });
     }
-    const r = ins.run(name, nextNum + added, 'منوعات', url, JSON.stringify(pkgs.length ? pkgs : [1, 2]), nextNum + added, nowISO(), 'unknown');
+    const r = ins.run(name, nextNum + added, category, url, JSON.stringify(pkgs.length ? pkgs : [1, 2]), nextNum + added, nowISO(), 'unknown');
     added++;
     created.push({ id: Number(r.lastInsertRowid), url });
   });
