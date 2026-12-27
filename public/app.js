@@ -407,7 +407,7 @@ async function watchScreen(kind, id, ep) {
   }
   document.body.classList.add('player-open');
   const root = $('#modal-root');
-  root.innerHTML = `<div class="player" id="player">
+  root.innerHTML = `<div class="player ${info.live ? 'is-live' : ''}" id="player">
     <video id="video" playsinline preload="metadata"></video>
     <div class="player-top">
       <button class="pbtn" id="p-back">${I.back}</button>
@@ -419,9 +419,7 @@ async function watchScreen(kind, id, ep) {
       <div class="seek" id="seek"><div class="seek-track"><div class="seek-fill" id="fill"></div><div class="seek-knob" id="knob"></div></div></div>
       <div class="p-controls">
         <button class="pbtn play" id="p-play">${I.play}</button>
-        <span class="ptime" id="p-time">00:00</span>
-        <span class="ptime" style="color:rgba(255,255,255,.35)">/</span>
-        <span class="ptime" id="p-dur">${info.live ? 'LIVE' : '00:00'}</span>
+        ${info.live ? '<span class="live-tag"><span class="dot"></span>مباشر</span>' : `<span class="ptime" id="p-time">00:00</span><span class="ptime" style="color:rgba(255,255,255,.35)">/</span><span class="ptime" id="p-dur">00:00</span>`}
         <div class="spacer"></div>
         <button class="pbtn" id="p-vol">${I.vol}</button>
         <button class="pbtn" id="p-q">${I.gear}</button>
