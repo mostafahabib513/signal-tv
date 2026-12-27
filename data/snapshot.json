@@ -1,6 +1,6 @@
 {
  "rev": 3,
- "dumped_at": "2026-12-27T19:13:39.498Z",
+ "dumped_at": "2026-12-27T19:17:53.374Z",
  "tables": {
   "users": [
    {
@@ -27,7 +27,7 @@
     "status": "active",
     "note": "اشتراك ساري ٣٠ يوم",
     "created_at": "2026-12-27T19:08:37.375Z",
-    "last_login": "2026-12-27T19:13:15.302Z"
+    "last_login": "2026-12-27T19:17:50.872Z"
    },
    {
     "id": 3,
@@ -627,6 +627,13 @@
     "created_at": "2026-12-27T19:13:36.996Z",
     "expires_at": "2027-01-26T19:13:36.996Z",
     "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+   },
+   {
+    "token": "447ee4d0eadbbe5289397bba59ad5bde2d0e31a64aaaa7034ef9952a799b83ec",
+    "user_id": 2,
+    "created_at": "2026-12-27T19:17:50.872Z",
+    "expires_at": "2027-01-26T19:17:50.872Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
    }
   ],
   "settings": [
@@ -739,6 +746,13 @@
     "id": 10,
     "ts": "2026-12-27T19:13:36.997Z",
     "actor": "admin",
+    "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 11,
+    "ts": "2026-12-27T19:17:50.873Z",
+    "actor": "0100000001",
     "action": "login",
     "detail": ""
    }
