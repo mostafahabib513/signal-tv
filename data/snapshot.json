@@ -1,6 +1,6 @@
 {
  "rev": 6,
- "dumped_at": "2026-12-27T20:56:58.387Z",
+ "dumped_at": "2026-12-27T20:58:09.476Z",
  "tables": {
   "users": [
    {
@@ -53,7 +53,7 @@
     "status": "active",
     "note": "حساب مصطفى",
     "created_at": "2026-12-27T20:46:14.017Z",
-    "last_login": "2026-12-27T20:56:04.387Z"
+    "last_login": "2026-12-27T20:58:06.975Z"
    }
   ],
   "packages": [
@@ -1365,6 +1365,13 @@
     "created_at": "2026-12-27T20:56:55.886Z",
     "expires_at": "2027-01-26T20:56:55.886Z",
     "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+   },
+   {
+    "token": "462b8e96d14e28ac27de25247b762f43f8d1289a8c16afd9e2fecb68ed10b3dd",
+    "user_id": 4,
+    "created_at": "2026-12-27T20:58:06.975Z",
+    "expires_at": "2027-01-26T20:58:06.975Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
    }
   ],
   "settings": [
@@ -1666,6 +1673,13 @@
     "id": 37,
     "ts": "2026-12-27T20:56:55.886Z",
     "actor": "admin",
+    "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 38,
+    "ts": "2026-12-27T20:58:06.975Z",
+    "actor": "mostafa",
     "action": "login",
     "detail": ""
    }
