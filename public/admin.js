@@ -245,6 +245,17 @@ async function settings() {
     </div>
 
     <div class="panel">
+      <div class="panel-head"><h3>باسورد لوحة الإدارة</h3><span class="badge">${esc(state.me.username)}</span></div>
+      <div class="note" style="margin-bottom:12px">غيّر باسورد حسابك هنا. الباسورد الجديد لازم ١٢ حرف على الأقل، ومش بيظهر تاني بعد الحفظ.</div>
+      <form id="me-pw-form" class="form-grid">
+        <div class="field"><label>الباسورد الجديد</label><input name="new_password" type="password" autocomplete="new-password" minlength="12" required></div>
+        <div class="field"><label>تأكيد الباسورد</label><input name="confirm_password" type="password" autocomplete="new-password" minlength="12" required></div>
+        <div style="grid-column:1/-1"><button class="btn gold" type="submit">تغيير الباسورد</button></div>
+      </form>
+      <div id="me-pw-out" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel">
       <div class="panel-head"><h3>حفظ البيانات</h3><span class="badge ${d.backup.enabled ? 'ok' : 'warn'}">${d.backup.enabled ? 'النسخ السحابي شغّال' : 'نسخ محلي فقط'}</span></div>
       <div class="note">كل تعديل (مشتركين، قنوات، أفلام، إعدادات) بيتحفظ في قاعدة البيانات على السيرفر، وبيتعمل له نسخة احتياطية تلقائيًا، وبتترجع لوحدها بعد أي إعادة تشغيل أو نشر.</div>
       <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="backup-now">نسخة احتياطية الآن</button></div>
@@ -383,6 +394,23 @@ function bindActions() {
       await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(o) });
       toast('تم حفظ الهوية');
       render();
+    }
+    if (e.target.id === 'me-pw-form') {
+      e.preventDefault();
+      const out = $('#me-pw-out');
+      const f = new FormData(e.target);
+      const pw = String(f.get('new_password') || '');
+      const confirm = String(f.get('confirm_password') || '');
+      if (pw.length < 12) { out.innerHTML = '<div class="alert err">الباسورد لازم ١٢ حرف على الأقل.</div>'; return; }
+      if (pw !== confirm) { out.innerHTML = '<div class="alert err">التأكيد مش مطابق.</div>'; return; }
+      try {
+        await api('/api/admin/users/' + state.me.id, { method: 'PATCH', body: JSON.stringify({ password: pw }) });
+        e.target.reset();
+        out.innerHTML = '<div class="alert ok">تم تغيير الباسورد.</div>';
+      } catch (err) {
+        out.innerHTML = `<div class="alert err">${esc(err.message)}</div>`;
+      }
+      return;
     }
     if (e.target.id === 'src-form') {
       e.preventDefault();

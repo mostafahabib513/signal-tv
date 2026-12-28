@@ -1,4 +1,4 @@
-const CACHE = 'signal-v6';
+const CACHE = 'signal-v7';
 const SHELL = ['/', '/styles.css', '/app.js', '/vendor/hls.min.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
