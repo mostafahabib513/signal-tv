@@ -1,6 +1,6 @@
 {
- "rev": 8,
- "dumped_at": "2026-12-28T03:43:54.593Z",
+ "rev": 9,
+ "dumped_at": "2026-12-28T03:44:15.387Z",
  "tables": {
   "users": [
    {
@@ -1461,7 +1461,7 @@
    },
    {
     "key": "source_password_enc",
-    "value": ""
+    "value": "v1:9wrHlP/rpq+ND67u:jFbFUKOP4tS390M09FE8xw==:qawebIfI/ZsgDdYieAI8PiBy"
    },
    {
     "key": "source_last_sync",
@@ -1469,7 +1469,7 @@
    },
    {
     "key": "rev",
-    "value": "8"
+    "value": "9"
    }
   ],
   "logs": [
@@ -1842,6 +1842,13 @@
     "ts": "2026-12-28T03:43:52.091Z",
     "actor": "admin",
     "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 54,
+    "ts": "2026-12-28T03:44:12.886Z",
+    "actor": "admin",
+    "action": "source_password_set",
     "detail": ""
    }
   ]
