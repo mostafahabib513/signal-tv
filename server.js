@@ -825,7 +825,13 @@ app.get('/api/admin/logs', auth, adminOnly, (req, res) => {
 });
 
 /* ------------------------------ static + boot ------------------------------ */
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: false }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  index: false,
+  setHeaders(res, filePath) {
+    if (/\.(png|svg|ico|webmanifest)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=86400');
+    else res.setHeader('Cache-Control', 'no-cache');
+  },
+}));
 app.get('/healthz', (req, res) => res.json({ ok: true, rev: D.getRev() }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
