@@ -1,6 +1,6 @@
 {
  "rev": 10,
- "dumped_at": "2026-12-28T03:45:20.319Z",
+ "dumped_at": "2026-12-28T03:45:30.098Z",
  "tables": {
   "users": [
    {
@@ -27,7 +27,7 @@
     "status": "active",
     "note": "اشتراك ساري ٣٠ يوم",
     "created_at": "2026-12-27T19:08:37.375Z",
-    "last_login": "2026-12-27T19:19:42.252Z"
+    "last_login": "2026-12-28T03:45:28.090Z"
    },
    {
     "id": 3,
@@ -53,7 +53,7 @@
     "status": "active",
     "note": "حساب مصطفى",
     "created_at": "2026-12-27T20:46:14.017Z",
-    "last_login": "2026-12-27T21:04:42.684Z"
+    "last_login": "2026-12-28T03:45:28.495Z"
    }
   ],
   "packages": [
@@ -1428,6 +1428,27 @@
     "created_at": "2026-12-28T03:43:52.091Z",
     "expires_at": "2027-01-27T03:43:52.091Z",
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+   },
+   {
+    "token": "0e825c161d3e596f67ba5fc1954ff2fd76afa5c0fa9ea6bb16e06a1ce9698e0c",
+    "user_id": 4,
+    "created_at": "2026-12-28T03:45:27.598Z",
+    "expires_at": "2027-01-27T03:45:27.598Z",
+    "ua": "curl/7.81.0"
+   },
+   {
+    "token": "40d5b928906d66e1ff2864e3af0459a5552de5aef6285be25102d43ffb2bee8b",
+    "user_id": 2,
+    "created_at": "2026-12-28T03:45:28.090Z",
+    "expires_at": "2027-01-27T03:45:28.089Z",
+    "ua": "curl/7.81.0"
+   },
+   {
+    "token": "d7988d781b8f0a1472eda185afabcfd12b75b89484af83d389ed763cecbd9fcd",
+    "user_id": 4,
+    "created_at": "2026-12-28T03:45:28.495Z",
+    "expires_at": "2027-01-27T03:45:28.495Z",
+    "ua": "curl/7.81.0"
    }
   ],
   "settings": [
@@ -1856,6 +1877,27 @@
     "ts": "2026-12-28T03:45:17.818Z",
     "actor": "admin",
     "action": "source_password_clear",
+    "detail": ""
+   },
+   {
+    "id": 56,
+    "ts": "2026-12-28T03:45:27.598Z",
+    "actor": "mostafa",
+    "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 57,
+    "ts": "2026-12-28T03:45:28.091Z",
+    "actor": "0100000001",
+    "action": "login",
+    "detail": ""
+   },
+   {
+    "id": 58,
+    "ts": "2026-12-28T03:45:28.495Z",
+    "actor": "mostafa",
+    "action": "login",
     "detail": ""
    }
   ]
