@@ -1,12 +1,12 @@
 {
  "rev": 8,
- "dumped_at": "2026-12-28T03:38:48.935Z",
+ "dumped_at": "2026-12-28T03:43:30.592Z",
  "tables": {
   "users": [
    {
     "id": 1,
     "username": "admin",
-    "pass_hash": "scrypt$hh4JSAVWJalJclNgZT0DUg==$WP0OObTVkLT8bDNkI+i3sRhLAktFrRQMaNFpu0VN7E7bNYonN1kLU29xDHX1F9OatjUVfResOVaBpMVxi/BuaA==",
+    "pass_hash": "scrypt$VJ2yOBL1tj3GAWqVLKH/Dw==$3lUmLH7FTrDnXmQqWu+rFTJvfGwBBhkGD9gDTJTwLzCPjL4y+Vn78Cso6DFcZpdajtFDfcJgf0b7z6YG5ZG5Ow==",
     "name": "إدارة الشبكة",
     "role": "admin",
     "package_id": 2,
@@ -1815,6 +1815,13 @@
     "actor": "admin",
     "action": "login",
     "detail": ""
+   },
+   {
+    "id": 50,
+    "ts": "2026-12-28T03:43:28.092Z",
+    "actor": "admin",
+    "action": "user_update",
+    "detail": "1"
    }
   ]
  }
