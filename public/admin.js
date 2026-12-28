@@ -271,7 +271,7 @@ async function openUserModal(user) {
     } else {
       const r = await api('/api/admin/users', { method: 'POST', body: JSON.stringify(o) });
       toast('تم إنشاء المشترك');
-      showCredentials(r.user.username, r.password);
+      if (r.password) showCredentials(r.user.username, r.password);
     }
     render();
   });

@@ -32,6 +32,14 @@ const cookies = (req) => {
   return out;
 };
 const save = () => sync.scheduleSave();
+// strips credentials and source URLs out of anything we send back or log
+function safeErr(e, cfg) {
+  let msg = String((e && e.message) || 'خطأ غير معروف');
+  const bits = [cfg && cfg.password, cfg && cfg.username].filter((v) => v && String(v).length >= 3).map(String);
+  for (const b of bits) msg = msg.split(b).join('***');
+  msg = msg.replace(/https?:\/\/[^\s'"]+/gi, '[رابط المصدر]');
+  return msg.slice(0, 200);
+}
 
 function publicUser(row) {
   if (!row) return null;
@@ -350,14 +358,18 @@ app.post('/api/admin/users', auth, adminOnly, (req, res) => {
   if (D.db.prepare('SELECT 1 FROM users WHERE lower(username) = lower(?)').get(username)) {
     return res.status(409).json({ error: 'exists', message: 'اسم المستخدم موجود بالفعل.' });
   }
-  const password = b.password || crypto.randomBytes(4).toString('hex');
+  const generated = !b.password;
+  const password = b.password || crypto.randomBytes(6).toString('hex');
   const days = Number(b.days || 30);
   const expires = b.expires_at || new Date(Date.now() + days * DAY).toISOString();
   const r = D.db.prepare('INSERT INTO users(username,pass_hash,name,role,package_id,expires_at,status,created_at,note) VALUES(?,?,?,?,?,?,?,?,?)')
     .run(username, D.hashPassword(password), b.name || '', 'user', Number(b.package_id || 1), expires, 'active', nowISO(), b.note || '');
   D.log(req.user.username, 'user_create', username);
   save();
-  res.json({ user: publicUser(D.db.prepare('SELECT * FROM users WHERE id = ?').get(Number(r.lastInsertRowid))), password });
+  res.json(Object.assign(
+    { user: publicUser(D.db.prepare('SELECT * FROM users WHERE id = ?').get(Number(r.lastInsertRowid))) },
+    generated ? { password } : {}
+  ));
 });
 
 app.patch('/api/admin/users/:id', auth, adminOnly, (req, res) => {
@@ -383,7 +395,7 @@ app.patch('/api/admin/users/:id', auth, adminOnly, (req, res) => {
   D.db.prepare('UPDATE users SET ' + fields.join(', ') + ' WHERE id = ?').run(...vals);
   D.log(req.user.username, 'user_update', String(id));
   save();
-  res.json({ user: publicUser(D.db.prepare('SELECT * FROM users WHERE id = ?').get(id)), password: newPassword });
+  res.json({ user: publicUser(D.db.prepare('SELECT * FROM users WHERE id = ?').get(id)), password_changed: Boolean(newPassword) });
 });
 
 app.post('/api/admin/users/:id/renew', auth, adminOnly, (req, res) => {
@@ -705,7 +717,7 @@ app.post('/api/admin/source/test', auth, adminOnly, async (req, res) => {
       },
     });
   } catch (e) {
-    return res.status(502).json({ error: 'source_failed', message: 'تعذّر الاتصال بالمصدر: ' + e.message });
+    return res.status(502).json({ error: 'source_failed', message: 'تعذّر الاتصال بالمصدر: ' + safeErr(e, cfg) });
   }
 });
 
@@ -798,7 +810,7 @@ app.post('/api/admin/source/sync', auth, adminOnly, async (req, res) => {
     D.log(req.user.username, 'source_sync', `${addedChannels}/${addedVod}/${addedSeries}`);
     res.json({ ok: true, channels: addedChannels, movies: addedVod, series: addedSeries });
   } catch (e) {
-    res.status(502).json({ error: 'sync_failed', message: 'المزامنة فشلت: ' + e.message });
+    res.status(502).json({ error: 'sync_failed', message: 'المزامنة فشلت: ' + safeErr(e, sourceCfg()) });
   }
 });
 
@@ -823,7 +835,7 @@ app.get('*', (req, res, next) => {
 });
 
 async function boot() {
-  const restored = await sync.restoreNewest().catch((e) => ({ restored: false, reason: e.message }));
+  const restored = await sync.restoreNewest().catch((e) => ({ restored: false, reason: safeErr(e) }));
   if (restored.restored) console.log('[boot] restored snapshot rev', restored.remoteRev);
   if (D.isEmpty()) {
     seed();

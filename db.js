@@ -115,7 +115,19 @@ function verifyPassword(pw, stored) {
   } catch (e) { return false; }
 }
 
-const SECRET = process.env.APP_SECRET || 'signal-tv-local-dev-secret';
+function loadSecret() {
+  const env = process.env.APP_SECRET;
+  if (env && env.length >= 16) return env;
+  const f = path.join(DATA_DIR, 'secret.key');
+  try {
+    const s = fs.readFileSync(f, 'utf8').trim();
+    if (s.length >= 32) return s;
+  } catch (e) {}
+  const s = crypto.randomBytes(32).toString('hex');
+  try { fs.writeFileSync(f, s, { mode: 0o600 }); } catch (e) {}
+  return s;
+}
+const SECRET = loadSecret();
 const KEY = crypto.createHash('sha256').update('signal-tv::' + SECRET).digest();
 function encrypt(plain) {
   if (!plain) return '';
@@ -136,9 +148,7 @@ function decrypt(blob) {
 }
 function mask(secret) {
   if (!secret) return '';
-  const s = String(secret);
-  if (s.length <= 4) return '••••';
-  return '••••' + s.slice(-3);
+  return '•'.repeat(Math.min(12, Math.max(6, String(secret).length)));
 }
 
 /* ---------- settings ---------- */

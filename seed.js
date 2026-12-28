@@ -1,4 +1,5 @@
 'use strict';
+const crypto = require('crypto');
 const { db, hashPassword, nowISO, setSetting } = require('./db');
 
 const DAY = 86400000;
@@ -118,7 +119,8 @@ function seed() {
   });
 
   const insUser = db.prepare('INSERT INTO users(username,pass_hash,name,role,package_id,expires_at,status,created_at,note) VALUES(?,?,?,?,?,?,?,?,?)');
-  insUser.run('admin', hashPassword(process.env.ADMIN_PASSWORD || 'Signal@2027'), 'إدارة الشبكة', 'admin', 2, null, 'active', nowISO(), 'حساب الإدارة');
+  const adminPw = process.env.ADMIN_PASSWORD || crypto.randomBytes(18).toString('base64url');
+  insUser.run('admin', hashPassword(adminPw), 'إدارة الشبكة', 'admin', 2, null, 'active', nowISO(), 'حساب الإدارة');
   insUser.run('0100000001', hashPassword('Demo@1234'), 'مشترك تجريبي — ساري', 'user', 2, iso(30), 'active', nowISO(), 'اشتراك ساري ٣٠ يوم');
   insUser.run('0100000002', hashPassword('Demo@1234'), 'مشترك تجريبي — منتهي', 'user', 1, iso(-6), 'active', nowISO(), 'اشتراك منتهي');
 
